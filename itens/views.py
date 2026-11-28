@@ -5,7 +5,14 @@ import json
 
 from .models import Item, Color, Tier
 
-@csrf_exempt
+
+def campo_vazio(valor):
+    return valor is None or valor == '' or (isinstance(valor, str) and not valor.strip())
+
+
+def index(request):
+    return render(request, 'index.html')
+
 def item_dict(item):
     return {
         'id': item.id,
@@ -18,6 +25,7 @@ def item_dict(item):
         }
     }
 
+@csrf_exempt
 def item_list(request):
     if request.method == 'GET':
         color = request.GET.get('color')
@@ -43,9 +51,15 @@ def item_list(request):
         except json.JSONDecodeError:
             return JsonResponse({"erro": "Corpo da requisicao invalido"}, status=400)
         
+        if not isinstance(data, dict):
+            return JsonResponse({"erro": "O corpo deve ser um objeto JSON"}, status=400)
+
         for field in ['name', 'description', 'color', 'tier']:
-            if field not in data:
-                return JsonResponse({"erro": f"Campo '{field}' ausente"}, status=400)
+            if campo_vazio(data.get(field)):
+                return JsonResponse({"erro": f"O campo '{field}' é obrigatório"}, status=400)
+
+        if not all(isinstance(data[field], str) for field in ['name', 'description', 'color']):
+            return JsonResponse({"erro": "Nome, descrição e cor devem ser textos"}, status=400)
         
         try:
             color = Color.objects.get(name__iexact=data['color'])
@@ -54,7 +68,7 @@ def item_list(request):
         
         try:
             tier = Tier.objects.get(number=data['tier'])
-        except Tier.DoesNotExist:
+        except (Tier.DoesNotExist, ValueError, TypeError):
             return JsonResponse({"erro": "O tier deve ser um numero valido"}, status=400)
         
         item = Item.objects.create(
@@ -68,6 +82,7 @@ def item_list(request):
     return JsonResponse({"erro": "Metodo nao permitido"}, status=405)
 
 
+@csrf_exempt
 def item_detail(request, item_id):
     try:
         item = Item.objects.get(id=item_id)
@@ -82,6 +97,17 @@ def item_detail(request, item_id):
             data = json.loads(request.body)
         except json.JSONDecodeError:
             return JsonResponse({"erro": "JSON invalido"}, status=400)
+
+        if not isinstance(data, dict):
+            return JsonResponse({"erro": "O corpo deve ser um objeto JSON"}, status=400)
+
+        for field in ['name', 'description', 'color', 'tier']:
+            if field in data and campo_vazio(data[field]):
+                return JsonResponse({"erro": f"O campo '{field}' é obrigatório"}, status=400)
+
+        for field in ['name', 'description', 'color']:
+            if field in data and not isinstance(data[field], str):
+                return JsonResponse({"erro": f"O campo '{field}' deve ser texto"}, status=400)
 
         try:
             item.name = data.get('name', item.name)

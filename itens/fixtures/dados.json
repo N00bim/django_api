@@ -1,0 +1,21 @@
+[
+  {"model": "itens.color", "pk": 1, "fields": {"name": "Weapon"}},
+  {"model": "itens.color", "pk": 2, "fields": {"name": "Vitality"}},
+  {"model": "itens.color", "pk": 3, "fields": {"name": "Spirit"}},
+  {"model": "itens.tier", "pk": 1, "fields": {"number": 1, "price": 800}},
+  {"model": "itens.tier", "pk": 2, "fields": {"number": 2, "price": 1600}},
+  {"model": "itens.tier", "pk": 3, "fields": {"number": 3, "price": 3200}},
+  {"model": "itens.tier", "pk": 4, "fields": {"number": 4, "price": 6400}},
+  {"model": "itens.item", "pk": 1, "fields": {"name": "Extended Magazine", "description": "Aumenta a capacidade de munição.", "color": 1, "tier": 1}},
+  {"model": "itens.item", "pk": 2, "fields": {"name": "Stalker", "description": "Item de arma para confrontos contra inimigos.", "color": 1, "tier": 2}},
+  {"model": "itens.item", "pk": 3, "fields": {"name": "Alchemical Fire", "description": "Lança um frasco que causa dano em área e reduz resistência a balas.", "color": 1, "tier": 3}},
+  {"model": "itens.item", "pk": 4, "fields": {"name": "Ricochet", "description": "Faz os tiros ricochetearem em outros alvos.", "color": 1, "tier": 4}},
+  {"model": "itens.item", "pk": 5, "fields": {"name": "Extra Health", "description": "Aumenta a vida máxima.", "color": 2, "tier": 1}},
+  {"model": "itens.item", "pk": 6, "fields": {"name": "Bullet Lifesteal", "description": "Concede roubo de vida com dano de balas.", "color": 2, "tier": 2}},
+  {"model": "itens.item", "pk": 7, "fields": {"name": "Metal Skin", "description": "Ativa uma proteção temporária contra balas.", "color": 2, "tier": 3}},
+  {"model": "itens.item", "pk": 8, "fields": {"name": "Colossus", "description": "Concede uma habilidade ativa que aumenta o tamanho e a resistência.", "color": 2, "tier": 4}},
+  {"model": "itens.item", "pk": 9, "fields": {"name": "Extra Spirit", "description": "Aumenta o poder espiritual.", "color": 3, "tier": 1}},
+  {"model": "itens.item", "pk": 10, "fields": {"name": "Cold Front", "description": "Libera uma explosão de gelo que causa dano e lentidão.", "color": 3, "tier": 2}},
+  {"model": "itens.item", "pk": 11, "fields": {"name": "Knockdown", "description": "Atordoa um inimigo após um intervalo.", "color": 3, "tier": 3}},
+  {"model": "itens.item", "pk": 12, "fields": {"name": "Arctic Blast", "description": "Libera uma explosão de gelo que congela e desacelera inimigos.", "color": 3, "tier": 4}}
+]

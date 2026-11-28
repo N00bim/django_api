@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerenciamento de itens">
+    <title>Item Vault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'index' %}" aria-label="Item Vault, início">
+            <span class="brand__mark">IV</span>
+            <span>Item Vault</span>
+        </a>
+
+        <div class="toolbar" aria-label="Filtros de itens">
+            <label class="control">
+                <span>Cor</span>
+                <select id="color-filter" name="color">
+                    <option value="">Todas</option>
+                    <option value="Weapon">Weapon</option>
+                    <option value="Spirit">Spirit</option>
+                    <option value="Vitality">Vitality</option>
+                </select>
+            </label>
+            <label class="control">
+                <span>Tier</span>
+                <select id="tier-filter" name="tier">
+                    <option value="">Todos</option>
+                    <option value="1">I</option>
+                    <option value="2">II</option>
+                    <option value="3">III</option>
+                    <option value="4">IV</option>
+                </select>
+            </label>
+            <form id="search-form" class="id-search">
+                <label class="sr-only" for="item-id">Buscar por ID</label>
+                <input id="item-id" name="item-id" type="number" min="1" inputmode="numeric" placeholder="Buscar por ID">
+                <button class="icon-button" type="submit" aria-label="Pesquisar item">⌕</button>
+            </form>
+        </div>
+
+        <button id="new-item-button" class="button button--primary" type="button">+ Novo item</button>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-heading" aria-labelledby="items-title">
+            <div>
+                <p class="eyebrow">Inventário</p>
+                <h1 id="items-title">Todos os itens</h1>
+            </div>
+            <p id="item-count" class="item-count" aria-live="polite"></p>
+        </section>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+        <section id="item-list" class="item-grid" aria-live="polite" aria-label="Lista de itens"></section>
+    </main>
+
+    <dialog id="item-dialog" class="item-dialog" aria-labelledby="dialog-title">
+        <form id="item-form" method="dialog" novalidate>
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">Gerenciamento</p>
+                    <h2 id="dialog-title">Novo item</h2>
+                </div>
+                <button id="close-dialog" class="close-button" type="button" aria-label="Fechar">×</button>
+            </div>
+            <input id="editing-id" type="hidden">
+            <label class="field">
+                <span>Nome</span>
+                <input id="item-name" name="name" type="text" maxlength="100" required>
+            </label>
+            <label class="field">
+                <span>Descrição</span>
+                <textarea id="item-description" name="description" rows="4" required></textarea>
+            </label>
+            <div class="form-row">
+                <label class="field">
+                    <span>Cor</span>
+                    <select id="item-color" name="color" required>
+                        <option value="Weapon">Weapon</option>
+                        <option value="Spirit">Spirit</option>
+                        <option value="Vitality">Vitality</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Tier</span>
+                    <select id="item-tier" name="tier" required>
+                        <option value="1">I</option>
+                        <option value="2">II</option>
+                        <option value="3">III</option>
+                        <option value="4">IV</option>
+                    </select>
+                </label>
+            </div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+                <button id="cancel-dialog" class="button button--ghost" type="button">Cancelar</button>
+                <button class="button button--primary" type="submit">Salvar item</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{% static 'js/script.js' %}" defer></script>
+</body>
+</html>
