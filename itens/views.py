@@ -5,6 +5,7 @@ import json
 
 from .models import Item, Color, Tier
 
+@csrf_exempt
 def item_dict(item):
     return {
         'id': item.id,
